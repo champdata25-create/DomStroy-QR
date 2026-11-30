@@ -47,8 +47,19 @@
     });
   }
   function normalizeFirebaseUrl(raw) {
-    const s=String(raw||"").trim().replace(/\/+$/,"");
-    return /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(s) ? s : "";
+    const s = String(raw || "").trim().replace(/\/+$/, "");
+    if (!s) return "";
+    try {
+      const u = new URL(s);
+      const host = u.hostname.toLowerCase();
+      const legacy = /^[a-z0-9-]+\.firebaseio\.com$/.test(host);
+      // Regional RTDB URLs use: <instance>.<region>.firebasedatabase.app
+      const regional = /^[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app$/.test(host);
+      if (u.protocol !== "https:" || u.username || u.password || u.port || u.pathname !== "/" || u.search || u.hash || !(legacy || regional)) return "";
+      return `https://${host}`;
+    } catch (_) {
+      return "";
+    }
   }
   function defaultState() {
     const seed=global.DOM_STROY_SEED||{sections:[],products:[],orders:[],nextOrderNumber:1049};

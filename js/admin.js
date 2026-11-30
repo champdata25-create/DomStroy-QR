@@ -926,7 +926,8 @@
           await store.setFirebaseUrl(url);
           showToast(store.mode === "firebase" ? "Firebase ulandi ✓" : "Rejim yangilandi");
         } catch (err) {
-          showToast("Firebase URL ga ulanib bo‘lmadi");
+          console.error("DOM STROY Firebase ulanish xatosi:", err);
+          showToast(err && err.message ? err.message : "Firebase URL ga ulanib bo‘lmadi");
         }
       });
     }
