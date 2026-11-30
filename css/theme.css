@@ -30,3 +30,38 @@
     background: #ffffff !important;
   }
 }
+
+
+/* MOBILE FIX — gorizontal siljishni oldini olish */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+#app * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#app img {
+  max-width: 100%;
+  height: auto;
+}
+
+#app h1,
+#app h2,
+#app h3,
+#app p,
+#app li,
+#app span {
+  overflow-wrap: anywhere;
+}
