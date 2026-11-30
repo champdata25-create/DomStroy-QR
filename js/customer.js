@@ -852,7 +852,15 @@
     render();
   });
 
-  store.init().then(() => {
-    render();
-  });
-})();
+ 
+store.onChange(() => {
+  const route = parseRoute();
+
+  // Buyurtma formasida yozayotgan paytda
+  // sahifani qayta chizmaymiz.
+  if (route.view === "checkout") {
+    return;
+  }
+
+  render();
+});
