@@ -847,17 +847,7 @@
         showToast(msg);
       });
     });
-    document.querySelectorAll(".prep-check").forEach((cb) => {
-      cb.addEventListener("change", async () => {
-        const ordId = cb.dataset.orderCheck;
-        const idx = Number(cb.dataset.itemIdx);
-        const ord = store.state.orders.find((o) => o.id === ordId);
-        if (!ord) return;
-        const nextItems = ord.items.map((it, i) => (i === idx ? { ...it, checked: cb.checked } : it));
-        await store.updateOrder(ordId, { items: nextItems });
-      });
-    });
-
+    
     // Bind Products events
     const addProdBtn = document.getElementById("add-product-btn");
     if (addProdBtn) addProdBtn.addEventListener("click", () => openProductModal(null));
