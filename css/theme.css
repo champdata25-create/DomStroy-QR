@@ -1,3 +1,76 @@
+/* DOM STROY — Design System & Layout Safeguards */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: #F6EEDC;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+  background-color: #F6EEDC;
+  color: #202020;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-x: clip;
+}
+
+#admin-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Keep normal word boundaries; only break excessively long unspaced strings */
+p,
+h1,
+h2,
+h3,
+h4,
+li {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Prevent iOS Safari auto-zoom on form input focus */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 .material-symbols-outlined {
   display: inline-block;
   width: 1em;
@@ -8,6 +81,7 @@
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -17,6 +91,22 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.ds-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.ds-card {
+  background-color: #FFFBF2;
+  border: 1px solid rgba(214, 204, 184, 0.85);
+  box-shadow: 0 2px 14px rgba(32, 32, 32, 0.04);
+}
+
+.ds-card-dark {
+  background-color: #292929;
+  color: #F6EEDC;
+  box-shadow: 0 10px 28px rgba(32, 32, 32, 0.16);
 }
 
 @media print {
@@ -29,139 +119,4 @@
   body {
     background: #ffffff !important;
   }
-}
-
-
-/* DOM STROY — FINAL MOBILE FIX */
-
-html,
-body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-#app {
-  display: block;
-  width: 100%;
-  max-width: 430px;
-  min-width: 0;
-  margin: 0 auto;
-  overflow-x: hidden;
-}
-
-#app,
-#app * {
-  box-sizing: border-box;
-  min-width: 0;
-}
-
-#app img,
-#app svg {
-  max-width: 100%;
-  height: auto;
-}
-
-#app .overflow-x-auto {
-  max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Buyurtma raqamlari bo'linmasin */
-#app .whitespace-nowrap {
-  white-space: nowrap !important;
-}
-
-@media (max-width: 430px) {
-  #app {
-    width: 100%;
-    max-width: 100%;
-  }
-}
-
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0;
-    overflow-x: hidden !important;
-}
-
-#app {
-    display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: hidden !important;
-}
-
-#app,
-#app * {
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-#app img,
-#app svg {
-    max-width: 100%;
-}
-
-#app input,
-#app textarea,
-#app select,
-#app button {
-    max-width: 100%;
-}
-
-/* Flex elementlar ekran tashqarisiga chiqmasin */
-#app .flex {
-    min-width: 0;
-    max-width: 100%;
-}
-
-/* Kartalar ekran kengligiga moslashsin */
-#app article,
-#app section,
-#app .card {
-    max-width: 100%;
-    min-width: 0;
-}
-
-/* Uzun matnlar */
-#app p,
-#app span,
-#app h1,
-#app h2,
-#app h3 {
-    overflow-wrap: anywhere;
-}
-
-/* Kichik telefonlar */
-@media (max-width: 600px) {
-    body {
-        width: 100vw !important;
-        max-width: 100vw !important;
-    }
-
-    #app {
-        width: 100vw !important;
-        max-width: 100vw !important;
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    #app button {
-        white-space: normal;
-    }
 }

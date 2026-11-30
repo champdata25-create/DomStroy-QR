@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>DOM STROY — QR Buyurtma</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -11,16 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/theme.css">
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div id="app" class="min-h-screen max-w-[430px] mx-auto bg-light-surface flex flex-col">
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-brand-orange/30">
+  <div id="app" class="min-h-[100dvh] w-full max-w-[430px] mx-auto bg-light-surface flex flex-col">
     <div class="flex-1 flex items-center justify-center p-8 text-light-on-surface-variant font-label text-label-lg">
       Yuklanmoqda...
     </div>
   </div>
 
   <!-- Toast Feedback -->
-  <div id="toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-5 py-3 rounded-full font-label text-label-lg whitespace-nowrap shadow-lg max-w-[90vw] truncate">
-    <span id="toast-text">Savatga qo‘shildi</span>
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded-full font-label text-label-md shadow-[0_10px_28px_rgba(32,32,32,0.28)] border border-white/10 flex items-center gap-2 max-w-[calc(100%-32px)]">
+    <span class="w-2 h-2 rounded-full bg-brand-orange shrink-0" aria-hidden="true"></span>
+    <span id="toast-text" class="truncate">Savatga qo‘shildi</span>
   </div>
 
   <script src="js/config.js"></script>
