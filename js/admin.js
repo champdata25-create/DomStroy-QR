@@ -114,7 +114,7 @@
       const act = activeTab === item.id;
       const cls = act
         ? "bg-brand-orange text-light-on-primary font-semibold shadow-[0_4px_12px_rgba(255,155,61,0.3)]"
-        : "text-light-inverse-on-surface/80 hover:bg-white/8 hover:text-light-inverse-on-surface";
+        : "text-light-inverse-on-surface/80 hover:bg-white/10 hover:text-light-inverse-on-surface";
       const iconCls = act ? "text-light-on-primary" : "text-brand-orange";
       return `
         <button type="button" data-nav="${item.id}" class="nav-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl font-label text-label-md transition-all ${cls}">
@@ -122,7 +122,7 @@
             <span class="material-symbols-outlined text-[21px] ${iconCls}" aria-hidden="true">${item.icon}</span>
             <span class="truncate">${item.label}</span>
           </span>
-          ${item.badge !== null ? `<span class="px-2 py-0.5 rounded-full ${act ? "bg-light-inverse-surface text-light-inverse-on-surface" : "bg-white/12 text-light-inverse-on-surface"} font-label text-label-sm tabular-nums shrink-0">${item.badge}</span>` : ""}
+          ${item.badge !== null ? `<span class="px-2 py-0.5 rounded-full ${act ? "bg-light-inverse-surface text-light-inverse-on-surface" : "bg-white/15 text-light-inverse-on-surface"} font-label text-label-sm tabular-nums shrink-0">${item.badge}</span>` : ""}
         </button>
       `;
     }).join("");
@@ -151,7 +151,7 @@
         </div>
       </div>
 
-      <aside class="no-print ${mobileMenuOpen ? "flex" : "hidden"} lg:flex w-full lg:w-68 shrink-0 bg-light-inverse-surface text-light-inverse-on-surface border-r border-light-inverse-surface p-4 flex-col justify-between gap-6">
+      <aside class="no-print ${mobileMenuOpen ? "flex" : "hidden"} lg:flex w-full lg:w-64 shrink-0 bg-light-inverse-surface text-light-inverse-on-surface border-r border-light-inverse-surface p-4 flex-col justify-between gap-6">
         <div class="flex flex-col gap-6">
           <div class="hidden lg:flex items-center gap-3 px-1 pt-1">
             <div class="w-11 h-11 rounded-xl bg-brand-orange flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(255,155,61,0.3)]">
@@ -272,7 +272,7 @@
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-light-outline-variant/60 pb-3">
         ${filterBtns.map((b) => {
           const act = orderStatusFilter === b.id;
-          return `<button type="button" data-order-filter="${b.id}" class="order-filter-btn px-4 py-2 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-all ${act ? "bg-brand-orange text-light-on-primary font-semibold shadow-xs" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface"}">${b.label}</button>`;
+          return `<button type="button" data-order-filter="${b.id}" class="order-filter-btn px-4 py-2 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-all ${act ? "bg-brand-orange text-light-on-primary font-semibold shadow-sm" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface"}">${b.label}</button>`;
         }).join("")}
       </div>
 
@@ -365,7 +365,7 @@
 
         <footer class="grid grid-cols-1 gap-3 pt-1">
           ${ord.status === "accepted" ? `
-            <button type="button" data-action="preparing" data-order-id="${U.escapeHtml(ord.id)}" class="order-action-btn min-h-12 px-4 py-2.5 rounded-xl bg-brand-orange text-light-on-primary font-label text-label-lg font-semibold shadow-xs hover:opacity-95 transition-opacity">Buyurtmani tayyorlash</button>
+            <button type="button" data-action="preparing" data-order-id="${U.escapeHtml(ord.id)}" class="order-action-btn min-h-12 px-4 py-2.5 rounded-xl bg-brand-orange text-light-on-primary font-label text-label-lg font-semibold shadow-sm hover:opacity-95 transition-opacity">Buyurtmani tayyorlash</button>
           ` : ord.status === "ready" ? `
             <button type="button" data-action="completed" data-order-id="${U.escapeHtml(ord.id)}" class="order-action-btn min-h-12 px-4 py-2.5 rounded-xl bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg font-semibold hover:opacity-95 transition-opacity">Kassadan topshirildi ✓</button>
           ` : `
