@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#ECECEC"/>
+      <stop offset="100%" stop-color="#CFCFCF"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0B483"/>
+      <stop offset="100%" stop-color="#B9824D"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4E7EB"/>
+      <stop offset="50%" stop-color="#B8C0CC"/>
+      <stop offset="100%" stop-color="#8C96A6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#202020" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="205" cy="260" rx="135" ry="20" fill="#202020" opacity="0.10"/>
+  <g filter="url(#shadow)" transform="rotate(-12 200 200)">
+    <!-- Handle -->
+    <path d="M56 186 C56 172, 108 170, 146 176 L195 166 L195 234 L146 224 C108 230, 56 228, 56 214 Z" fill="url(#wood)"/>
+    <circle cx="82" cy="200" r="8" fill="#D2D2D2"/>
+    <!-- Ferrule -->
+    <rect x="192" y="156" width="44" height="88" rx="4" fill="url(#metal)"/>
+    <line x1="205" y1="158" x2="205" y2="242" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+    <line x1="224" y1="158" x2="224" y2="242" stroke="#6E7787" stroke-width="2" opacity="0.5"/>
+    <!-- Bristles -->
+    <path d="M236 154 L344 150 C350 150, 354 156, 354 162 L354 238 C354 244, 350 250, 344 250 L236 246 Z" fill="#E8D8B9"/>
+    <path d="M240 172 H352 M240 188 H352 M240 202 H352 M240 218 H352 M240 232 H352" stroke="#CBB68E" stroke-width="2"/>
+    <rect x="236" y="154" width="18" height="92" fill="#FF9B3D" opacity="0.85"/>
+  </g>
+</svg>
