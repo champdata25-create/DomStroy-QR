@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DOM STROY — QR Buyurtma</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600;700&family=Wix+Madefor+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app" class="min-h-screen max-w-[430px] mx-auto bg-light-surface flex flex-col">
+    <div class="flex-1 flex items-center justify-center p-8 text-light-on-surface-variant font-label text-label-lg">
+      Yuklanmoqda...
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-5 py-3 rounded-full font-label text-label-lg whitespace-nowrap shadow-lg max-w-[90vw] truncate">
+    <span id="toast-text">Savatga qo‘shildi</span>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
