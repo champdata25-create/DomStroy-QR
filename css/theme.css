@@ -65,3 +65,89 @@ body {
 #app span {
   overflow-wrap: anywhere;
 }
+
+
+/* DOM STROY — CUSTOMER MOBILE RESPONSIVE FIX */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0;
+    overflow-x: hidden !important;
+}
+
+#app {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+}
+
+#app,
+#app * {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#app img,
+#app svg {
+    max-width: 100%;
+}
+
+#app input,
+#app textarea,
+#app select,
+#app button {
+    max-width: 100%;
+}
+
+/* Flex elementlar ekran tashqarisiga chiqmasin */
+#app .flex {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Kartalar ekran kengligiga moslashsin */
+#app article,
+#app section,
+#app .card {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Uzun matnlar */
+#app p,
+#app span,
+#app h1,
+#app h2,
+#app h3 {
+    overflow-wrap: anywhere;
+}
+
+/* Kichik telefonlar */
+@media (max-width: 600px) {
+    body {
+        width: 100vw !important;
+        max-width: 100vw !important;
+    }
+
+    #app {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #app button {
+        white-space: normal;
+    }
+}
