@@ -300,19 +300,16 @@
 
           ${ord.note ? `<div class="px-3 py-2 rounded-sm bg-light-primary-container/60 text-body-sm text-light-on-surface"><strong>Izoh:</strong> ${U.escapeHtml(ord.note)}</div>` : ""}
 
-          <p class="font-body text-body-sm text-light-on-surface-variant">Yig‘ilgan mahsulotlarni belgilang:</p>
 
-          <div class="flex flex-col gap-2.5">
-            ${ord.items.map((it, idx) => `
-              <label class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
-                <span class="flex items-center gap-3 min-w-0">
-                  <input type="checkbox" ${it.checked ? "checked" : ""} data-order-check="${U.escapeHtml(ord.id)}" data-item-idx="${idx}" class="prep-check w-5 h-5 rounded text-light-primary focus:ring-light-primary">
-                  <span class="font-title text-title-sm text-light-on-surface truncate">${U.escapeHtml(it.name)}</span>
-                </span>
-                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">${it.qty} dona</span>
-              </label>
-            `).join("")}
-          </div>
+<div class="flex flex-col gap-2.5">
+  ${ord.items.map((it) => `
+    <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+      <span class="font-title text-title-sm text-light-on-surface truncate">${U.escapeHtml(it.name)}</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">${it.qty} dona</span>
+    </div>
+  `).join("")}
+</div>
+
 
           <div class="flex items-center justify-between pt-1">
             <span class="font-title text-title-md text-light-on-surface">Jami:</span>
