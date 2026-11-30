@@ -859,5 +859,13 @@
 
   store.init().then(() => {
     render();
+  }).catch((error) => {
+    // Do not leave the customer screen stuck on "Yuklanmoqda..."
+    // when Firebase is unavailable or its read rules are not published.
+    console.error("DOM STROY Firebase initialization failed:", error);
+    store.mode = "local";
+    store.loadLocal();
+    render();
+    showToast("Firebase ulanmagan. Vaqtincha lokal rejim.");
   });
 })();
