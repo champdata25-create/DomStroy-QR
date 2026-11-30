@@ -789,6 +789,11 @@
         ${mainHtml}
       </main>
     `;
+    root.insertAdjacentHTML("beforeend", `<button id="admin-logout-btn" type="button" class="fixed top-3 right-3 z-40 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2 text-sm shadow">Chiqish</button>`);
+    document.getElementById("admin-logout-btn")?.addEventListener("click", () => {
+      sessionStorage.removeItem("dom_stroy_admin_auth_v1");
+      location.reload();
+    });
 
     // Bind navigation
     const mobBtn = document.getElementById("toggle-mobile-menu");
@@ -966,6 +971,68 @@
     }
   }
 
+  async function firebaseAdminLogin(email, password) {
+    const cfg = window.DOM_STROY_CONFIG || {};
+    if (!cfg.firebaseApiKey || !cfg.adminUid) throw new Error("Firebase sozlamalari to‘liq emas.");
+    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(cfg.firebaseApiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, returnSecureToken: true })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message === "INVALID_LOGIN_CREDENTIALS"
+      ? "Email yoki parol noto‘g‘ri." : "Kirish amalga oshmadi. Ma’lumotlarni tekshiring.");
+    if (data.localId !== cfg.adminUid) throw new Error("Bu hisobga DOM STROY admin huquqi berilmagan.");
+    const session = { idToken: data.idToken, refreshToken: data.refreshToken, expiresIn: data.expiresIn };
+    sessionStorage.setItem("dom_stroy_admin_auth_v1", JSON.stringify(session));
+    return session;
+  }
+
+  function renderLogin(errorText = "") {
+    root.innerHTML = `
+      <div class="min-h-screen w-full flex items-center justify-center p-5 bg-light-surface">
+        <form id="admin-login-form" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-5 shadow-lg">
+          <div class="flex items-center gap-3">
+            <img src="assets/favicon.svg" alt="" class="w-11 h-11">
+            <div><h1 class="font-headline text-headline-md">DOM STROY</h1><p class="text-light-on-surface-variant text-sm">Admin panelga kirish</p></div>
+          </div>
+          <label class="flex flex-col gap-1.5"><span class="font-label text-sm">Admin email</span>
+            <input id="admin-login-email" type="email" autocomplete="username" required class="w-full min-h-12 px-3 rounded-md border border-light-outline-variant bg-light-surface-container-low" placeholder="admin@example.com">
+          </label>
+          <label class="flex flex-col gap-1.5"><span class="font-label text-sm">Parol</span>
+            <input id="admin-login-password" type="password" autocomplete="current-password" required class="w-full min-h-12 px-3 rounded-md border border-light-outline-variant bg-light-surface-container-low" placeholder="Parolingiz">
+          </label>
+          ${errorText ? `<p class="text-red-700 text-sm" role="alert">${U.escapeHtml(errorText)}</p>` : ""}
+          <button id="admin-login-submit" type="submit" class="min-h-12 rounded-md bg-light-primary text-light-on-primary font-label font-semibold">Kirish</button>
+          <p class="text-xs text-light-on-surface-variant">Faqat ruxsat berilgan administrator kira oladi.</p>
+        </form>
+      </div>`;
+    const form = document.getElementById("admin-login-form");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("admin-login-submit");
+      button.disabled = true; button.textContent = "Tekshirilmoqda…";
+      try {
+        const session = await firebaseAdminLogin(
+          document.getElementById("admin-login-email").value.trim(),
+          document.getElementById("admin-login-password").value
+        );
+        await startAdmin(session);
+      } catch (error) {
+        sessionStorage.removeItem("dom_stroy_admin_auth_v1");
+        renderLogin(error.message || "Kirishda xatolik yuz berdi.");
+      }
+    });
+  }
+
+  async function startAdmin(session) {
+    store.setAuthSession(session);
+    const state = await store.init(session);
+    knownOrderIds = new Set((state.orders || []).map((o) => o.id));
+    initialized = true;
+    render();
+  }
+
   store.onChange((state) => {
     const incomingNew = (state.orders || []).filter((o) => o.status === "accepted" && !knownOrderIds.has(o.id));
     if (initialized && incomingNew.length > 0) {
@@ -973,12 +1040,16 @@
       showToast(`Yangi buyurtma №${incomingNew[0].orderNumber}!`);
     }
     knownOrderIds = new Set((state.orders || []).map((o) => o.id));
-    render();
+    if (initialized) render();
   });
 
-  store.init().then((state) => {
-    knownOrderIds = new Set((state.orders || []).map((o) => o.id));
-    initialized = true;
-    render();
-  });
+  (async () => {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("dom_stroy_admin_auth_v1") || "null"); } catch (_) {}
+    if (saved?.idToken && saved?.refreshToken) {
+      try { await startAdmin(saved); return; }
+      catch (_) { sessionStorage.removeItem("dom_stroy_admin_auth_v1"); }
+    }
+    renderLogin();
+  })();
 })();

@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "catalog": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'rAtYN8vpCDVoNBl44vgkQu5e7vg1'"
+    },
+    "orders": {
+      ".read": "auth != null && auth.uid === 'rAtYN8vpCDVoNBl44vgkQu5e7vg1'",
+      "$orderId": {
+        ".write": "(auth != null && auth.uid === 'rAtYN8vpCDVoNBl44vgkQu5e7vg1') || (!data.exists() && newData.hasChildren(['orderNumber','sectionId','customerName','customerPhone','status','createdAt','total','items']) && newData.child('status').val() === 'accepted')",
+        ".validate": "newData.hasChildren(['orderNumber','sectionId','customerName','customerPhone','status','createdAt','total','items']) && newData.child('customerName').isString() && newData.child('customerName').val().length > 0 && newData.child('customerName').val().length <= 100 && newData.child('customerPhone').isString() && newData.child('customerPhone').val().length >= 7 && newData.child('customerPhone').val().length <= 25 && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('items').hasChildren() && (newData.child('status').val() === 'accepted' || (auth != null && auth.uid === 'rAtYN8vpCDVoNBl44vgkQu5e7vg1'))"
+      }
+    },
+    "publicOrderStatus": {
+      "$orderId": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === 'rAtYN8vpCDVoNBl44vgkQu5e7vg1'"
+      }
+    }
+  }
+}
