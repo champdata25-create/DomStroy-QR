@@ -48,7 +48,8 @@
   }
   function normalizeFirebaseUrl(raw) {
     const s=String(raw||"").trim().replace(/\/+$/,"");
-    return /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(s) ? s : "";
+    return /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:firebaseio\.com|firebasedatabase\.app)$/i.test(s) ? s : "";
+
   }
   function defaultState() {
     const seed=global.DOM_STROY_SEED||{sections:[],products:[],orders:[],nextOrderNumber:1049};
