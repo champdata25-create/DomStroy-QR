@@ -1,48 +1,39 @@
-# DOM STROY — Do‘kon ichidagi QR buyurtma tizimi
+# DOM STROY — GitHub Pages + Firebase
 
-Ushbu loyiha qurilish mollari do‘konida bo‘limlardagi QR kodlar orqali tezkor buyurtma berish va omborchi/sotuvchi panelida real vaqtda qabul qilish uchun yaratilgan.
+## Firebase sozlash (bir marta)
 
-## Bo‘limlar va QR mantiq
-- **QR 01 (`index.html?bolim=01`)** — faqat **01. Kraska va Shpaklyovka** katalogi ochiladi (`Kraska`, `Shpaklyovka` filtrlari bilan).
-- **QR 02 (`index.html?bolim=02`)** — faqat **02. Emulsiya** katalogi ochiladi.
-- **Sotuvchi / Ombor paneli (`admin.html`)**:
-  - **Buyurtmalar**: Mijoz tasdiqlagan buyurtmalar real vaqtda keladi (`Qabul qilindi` → `Buyurtmani tayyorlash` → mahsulotlarni chek-listda belgilash → `Buyurtma tayyor` → `Kassadan topshirildi`).
-  - **Mahsulotlar**: Admin yangi mahsulot nomi, narxi, bo‘limi, holati va suratini (telefon/kompyuterdan tanlab avtomatik siqish bilan) oson kiritadi va tahrirlaydi.
-  - **Kategoriyalar va QR**: Har bir bo‘lim uchun tayyor skanerlanadigan QR kodlarni PNG formatda yuklab olish va chop etish.
+1. Firebase Console → Realtime Database → **Rules**.
+2. Quyidagi repository ichidagi `firebase-rtdb-rules.json` fayl tarkibini Rules editor'iga to‘liq ko‘chiring.
+3. **Publish** bosing.
+4. Authentication → Users ichida admin foydalanuvchisi bo‘lishi kerak. `js/config.js` dagi `adminUid` shu foydalanuvchining UID raqamiga mos bo‘lishi shart.
+5. Authentication → Sign-in method → Email/Password yoqilgan bo‘lishi kerak.
 
----
+## GitHub'ga yangilangan fayllarni yuklash
 
-## GitHub orqali real ishga tushirish (GitHub Pages + Barcha telefonlarda ishlash)
+Quyidagi fayl/papkalarni repository'dagi mos joyiga almashtiring:
+- `js/config.js`
+- `js/sync.js`
+- `js/admin.js`
+- `firebase-rtdb-rules.json`
 
-### 1. GitHub’ga yuklash va GitHub Pages yoqish
-1. GitHub’da yangi repository oching (masalan `dom-stroy-qr`).
-2. Loyihani yuklang:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial DOM STROY QR ordering app"
-   git branch -M main
-   git remote add origin https://github.com/SIZNING_USERNAME/dom-stroy-qr.git
-   git push -u origin main
-   ```
-3. GitHub’da **Settings → Pages → Build and deployment**:
-   - Source: **Deploy from a branch**
-   - Branch: `main` / `/ (root)` → **Save**.
-4. Sayt `https://SIZNING_USERNAME.github.io/dom-stroy-qr/` manzilida ochiladi.
+Yoki ZIP ichidagi hamma faylni GitHub repository'ga upload qilib eski fayllarni almashtiring. `.git` papkasini yuklamang.
 
-### 2. Barcha telefonlar va omborchi kompyuteri o‘rtasida real-vaqt sinxronizatsiya (Firebase)
-GitHub Pages faqat statik fayl bergani uchun, mijoz telefoni va omborchi kompyuteri bitta bazadan foydalanishi uchun bepul **Firebase Realtime Database** ulang:
-1. [Firebase Console](https://console.firebase.google.com/) da yangi loyiha yarating.
-2. **Build → Realtime Database → Create Database** (Test mode yoki read/write ruxsat bilan).
-3. Berilgan URL manzilni nusxalang (masalan `https://dom-stroy-xxxx-default-rtdb.firebaseio.com`).
-4. `js/config.js` faylidagi `firebaseDbUrl` ga yozib GitHub’ga `git push` qiling **yoki** `admin.html` → **Do‘kon sozlamalari** bo‘limiga kiriting.
-5. `admin.html` → **Kategoriyalar va QR** bo‘limidan **QR 01** va **QR 02** ni PNG qilib yuklab oling yoki chop eting.
+GitHub Pages deploy tugagach:
+- Mijoz sayti: `https://champdata25-create.github.io/DomStroy-QR/`
+- Admin panel: `https://champdata25-create.github.io/DomStroy-QR/admin.html`
 
----
+## Ishlash tartibi
 
-## Muqobil usul: Do‘kon Wi-Fi yoki Render/Railway serverda ishlatish
-Agar Firebase ulamasdan to‘g‘ridan-to‘g‘ri Node.js serverda ishlatmoqchi bo‘lsangiz:
-```bash
-npm start
-```
-Server `http://localhost:3000` va do‘kon lokal Wi-Fi tarmog‘i (`http://<KOMPYUTER-IP>:3000`) da ishga tushadi; ma’lumotlar `data/db.json` faylida saqlanadi.
+- Mijozlar `catalog` tugunidan mahsulot/kategoriyalarni o‘qiydi.
+- Mijoz buyurtmani `orders` tuguniga yangi yozuv sifatida yuboradi. Ular mavjud buyurtmalarni o‘qiy olmaydi.
+- Admin Email/Password orqali kiradi. Kod admin UID'ni tekshiradi.
+- Admin katalog va buyurtmalarni boshqaradi.
+- Mijoz buyurtma holatini faqat `publicOrderStatus/{orderId}` orqali ko‘radi; bu tugunda shaxsiy telefon yoki ism saqlanmaydi.
+
+## Eslatmalar
+
+- `js/config.js` ichidagi Firebase Web API key brauzerda ko‘rinadigan public client key hisoblanadi. Xavfsizlik Firebase Realtime Database Rules va Authentication orqali ta'minlanadi.
+- Admin parolini GitHub'ga, kodga yoki chatga yozmang.
+- Hozirgi loyiha yangi `catalog`, `orders`, `publicOrderStatus` tugunlaridan foydalanadi. Eski `/domstroy` tugunidagi ma'lumotlar avtomatik ko‘chirilmaydi.
+- Dastlab admin panelga kirish kerak: u bo‘sh `catalog` tuguniga dastlabki seed mahsulotlar va kategoriyalarni joylaydi.
+- Mijoz buyurtma bera olishi uchun katalogda mahsulotlar mavjud bo‘lishi kerak.

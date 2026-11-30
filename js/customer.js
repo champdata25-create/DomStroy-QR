@@ -848,7 +848,12 @@
     window.scrollTo(0, 0);
   });
 
+  // Do not re-render the checkout page while the customer is typing.
+  // Firebase polling can emit state updates every few seconds; replacing
+  // the form DOM would otherwise erase the entered name and phone number.
   store.onChange(() => {
+    const route = parseRoute();
+    if (route.view === "checkout") return;
     render();
   });
 
