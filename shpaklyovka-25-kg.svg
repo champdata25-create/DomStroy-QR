@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#ECECEC"/>
+      <stop offset="100%" stop-color="#CFCFCF"/>
+    </radialGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8B388"/>
+      <stop offset="55%" stop-color="#C49A6C"/>
+      <stop offset="100%" stop-color="#A67C52"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#202020" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="336" rx="95" ry="18" fill="#202020" opacity="0.14"/>
+  <g filter="url(#shadow)">
+    <path d="M122 86 C140 78, 260 78, 278 86 L286 108 L292 308 C292 322, 278 330, 260 330 L140 330 C122 330, 108 322, 108 308 L114 108 Z" fill="url(#bag)"/>
+    <path d="M114 108 Q200 116 286 108" stroke="#9A7148" stroke-width="4" fill="none"/>
+    <rect x="128" y="138" width="144" height="122" rx="10" fill="#FFFBF2"/>
+    <rect x="128" y="138" width="144" height="32" rx="10" fill="#FF9B3D"/>
+    <rect x="128" y="156" width="144" height="14" fill="#FF9B3D"/>
+    <text x="200" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#202020" letter-spacing="1.5">KNAUF</text>
+    <text x="200" y="200" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#292929">SHPAKLYOVKA</text>
+    <text x="200" y="224" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#666666">FINISHING PUTTY</text>
+    <rect x="158" y="236" width="84" height="18" rx="9" fill="#292929"/>
+    <text x="200" y="249" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#F6EEDC">25 KG</text>
+  </g>
+</svg>

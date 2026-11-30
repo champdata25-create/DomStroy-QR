@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#ECECEC"/>
+      <stop offset="100%" stop-color="#CFCFCF"/>
+    </radialGradient>
+    <linearGradient id="jug" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8F8F8"/>
+      <stop offset="35%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E2E2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#202020" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="336" rx="92" ry="16" fill="#202020" opacity="0.14"/>
+  <g filter="url(#shadow)">
+    <!-- Cap -->
+    <rect x="148" y="64" width="46" height="24" rx="6" fill="#FF9B3D"/>
+    <!-- Body -->
+    <path d="M124 94 C124 84, 134 80, 146 80 L254 80 C272 80, 286 94, 286 114 L286 306 C286 322, 274 332, 258 332 L142 332 C126 332, 114 322, 114 306 L114 128 Z" fill="url(#jug)"/>
+    <!-- Handle cutout -->
+    <rect x="228" y="102" width="32" height="58" rx="14" fill="#DCDCDC"/>
+    <!-- Label -->
+    <rect x="132" y="172" width="136" height="122" rx="12" fill="#FFFBF2" stroke="#D6CCB8" stroke-width="2"/>
+    <rect x="132" y="172" width="136" height="32" rx="12" fill="#292929"/>
+    <rect x="132" y="190" width="136" height="14" fill="#292929"/>
+    <text x="200" y="194" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#FF9B3D" letter-spacing="1">DOM STROY</text>
+    <text x="200" y="232" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="800" fill="#202020">EMULSIYA</text>
+    <text x="200" y="254" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#666666">SUV ASOSLI</text>
+    <rect x="164" y="266" width="72" height="18" rx="9" fill="#FF9B3D"/>
+    <text x="200" y="279" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#202020">5 LITR</text>
+  </g>
+</svg>
